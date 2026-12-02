@@ -1,4 +1,12 @@
 {
-  "httpMethod": "POST",
-  "body": "{\"name\": \"Alice Smith\", \"email\": \"alice@example.com\", \"mobileno\": \"+15559876543\", \"address\": \"742 Evergreen Terrace\", \"query\": \"I would like a 3-tier chocolate truffle wedding cake for June 15th with floral decorations.\"}"
+  "version": "2.0",
+  "routeKey": "POST /contact",
+  "rawPath": "/contact",
+  "requestContext": {
+    "http": {
+      "method": "POST"
+    }
+  },
+  "body": "{\"name\":\"Test Patient\",\"mobile\":\"9876543210\",\"email\":\"test@example.com\",\"specialization\":\"Cardiology\",\"gender\":\"Other\",\"date\":\"2026-12-10\",\"time\":\"10 AM\"}",
+  "isBase64Encoded": false
 }
