@@ -1,73 +1,164 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sweet Delights Bakery - Custom Cake Queries</title>
-    <link rel="stylesheet" href="style.css">
-    <!-- Google Fonts for warm bakery feel -->
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Cakewalk – Fresh Baked Cookies, Brownies &amp; Cakes</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Caveat:wght@500;600&family=Nunito:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-    <div class="container">
-        <!-- Header -->
-        <header class="header">
-            <h1>🎂 Sweet Delights Bakery</h1>
-            <p>Custom Cakes & Artisan Pastries made with love. Have a custom design in mind? Send us your query below!</p>
-        </header>
 
-        <!-- Contact Form Card -->
-        <main class="form-card">
-            <form id="contactForm">
-                <div class="form-group">
-                    <label for="name">Full Name *</label>
-                    <input type="text" id="name" name="name" required placeholder="e.g. Sarah Jenkins">
-                </div>
+  <!-- ============ HEADER ============ -->
+  <header class="site-header" id="top">
+    <a href="#top" class="logo">CAKEWALK</a>
 
-                <div class="form-row">
-                    <div class="form-group">
-                        <label for="email">Email Address *</label>
-                        <input type="email" id="email" name="email" required placeholder="sarah@example.com">
-                    </div>
-                    <div class="form-group">
-                        <label for="mobileno">Mobile Number *</label>
-                        <input type="tel" id="mobileno" name="mobileno" required placeholder="+1 (555) 123-4567">
-                    </div>
-                </div>
+    <nav class="main-nav" id="mainNav">
+      <a href="#top" class="active">HOME</a>
+      <a href="#bestsellers">BESTSELLERS</a>
+      <a href="#shop">OUR BAKES</a>
+      <a href="#contact" id="navContact">CONTACT</a>
+    </nav>
 
-                <div class="form-group">
-                    <label for="address">Delivery Address / Event Location</label>
-                    <input type="text" id="address" name="address" placeholder="123 Bakery Lane, Suite 4B">
-                </div>
+    <div class="header-actions">
+      <button class="menu-toggle" id="menuToggle" aria-label="Menu">☰</button>
+    </div>
+  </header>
 
-                <div class="form-group">
-                    <label for="query">Cake Query & Details *</label>
-                    <textarea id="query" name="query" rows="5" required placeholder="Describe your cake theme, flavor, number of guests, and event date..."></textarea>
-                </div>
-
-                <button type="submit" id="submitBtn" class="submit-btn">
-                    <span class="btn-text">Send Query</span>
-                    <span class="spinner" id="spinner"></span>
-                </button>
-            </form>
-        </main>
-
-        <!-- Footer -->
-        <footer class="footer">
-            <p>&copy; 2026 Sweet Delights Bakery. Powered by AWS Serverless.</p>
-        </footer>
+  <!-- ============ HERO ============ -->
+  <section class="hero">
+    <div class="hero-text">
+      <p class="eyebrow">D O N ' T &nbsp; S T O P</p>
+      <h1>GRAB A SLICE. <br /> HAVE A MOMENT.</h1>
+      <p class="hero-sub">More than just bakes — we create edible moments, crafted with love, for all your special days.</p>
+      <a href="#shop" class="btn-dark">Order Now →</a>
+      <a href="#bestsellers" class="scroll-hint"><span>↓</span> SCROLL TO EXPLORE</a>
     </div>
 
-    <!-- Success Modal Popup -->
-    <div id="successModal" class="modal">
-        <div class="modal-content">
-            <div class="success-icon">✨🎂✨</div>
-            <h2>Query Sent Successfully!</h2>
-            <p>Thank you for reaching out! Our team has received your request and will contact you shortly.</p>
-            <button id="closeModalBtn" class="modal-btn">Close</button>
+    <div class="hero-slider" id="heroSlider">
+      <div class="slide active"><img src="assets/cakes.jpeg" alt="Chocolate cake with strawberries" /></div>
+      <div class="slide"><img src="assets/strawberry_chco tart.jpg" alt="Strawberry choco tart" /></div>      <div class="slide"><img src="assets/cookies.jpeg" alt="Cookies" /></div>
+      <div class="slide"><img src="assets/biscoff.jpg" alt="Stuffed cookies" /></div>
+      <span class="script-note">Pure indulgence<br />in every bite</span>
+      <div class="dots" id="heroDots"></div>
+    </div>
+  </section>
+
+  <!-- ============ FEATURE STRIP ============ -->
+  <section class="strip">
+    <div class="strip-item"><h3>Freshly Baked</h3><p>Out of the oven, every morning</p></div>
+    <div class="strip-item"> <h3> Quality &amp; Clean Ingredients</h3> <p>Real butter, real chocolate</p></div>
+    <div class="strip-item"><h3>Scrumptious</h3><p>Flavours you'll keep thinking about</p></div>
+  </section>
+
+  <!-- ============ MOOD ============ -->
+  <section class="mood">
+    <div class="mood-head">
+      <p class="eyebrow light">CHOOSE YOUR</p>
+      <h2>MOOD</h2>
+      <p>Because every feeling deserves a bake.</p>
+    </div>
+    <div class="mood-cards">
+      <button class="mood-card" data-filter="brownies"><img src="assets/black_for.jpg" alt="" /><span>I NEED CHOCOLATE</span></button>
+      <button class="mood-card" data-filter="macarons"><img src="assets/salted.jpg" alt="" /><span>I'M IN LOVE</span></button>
+      <button class="mood-card" data-filter="cakes"><img src="assets/cakes.jpg" alt="" /><span>I'M CELEBRATING</span></button>
+      <button class="mood-card" data-filter="Bento cake"><img src="assets/bento33.jpg" alt="" /><span>I WANT SOMETHING SMALL & CUTE</span></button>
+    </div>
+  </section>
+
+  <!-- ============ BESTSELLERS ============ -->
+  <section class="section" id="bestsellers">
+    <div class="section-title">
+      <p class="eyebrow">FAN FAVOURITES</p>
+      <h2>Our Bestsellers</h2>
+    </div>
+    <div class="grid" id="bestsellerGrid"></div>
+  </section>
+
+  <!-- ============ DELIGHT ============ -->
+  <section class="sale" id="sale">
+    <div class="sale-inner">
+      <p class="eyebrow light">
+      
+      <div class="sale-cards">
+        <div class="sale-card">
+          <strong>BAKED WITH LOVE AND TONS OF CHOCOLATE </strong>
+        
+          
         </div>
+        <div class="sale-card hot">
+          <strong>DECADENT DELIGHT</strong>
+          
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SHOP ============ -->
+  <section class="section" id="shop">
+    <div class="section-title">
+      <p class="eyebrow">CUSTOMISE IT YOUR WAY</p>
+      <h2>Our Bakes</h2>
+      <p class="muted">Pick your size and flavour. Customisation is just ₹50 extra.</p>
     </div>
 
-    <script src="script.js"></script>
+    <div class="filters" id="filters">
+      <button class="chip active" data-cat="all">All</button>
+      <button class="chip" data-cat="cookies">Cookies</button>
+      <button class="chip" data-cat="brownies">Brownies</button>
+      <button class="chip" data-cat="macarons">Macarons</button>
+      <button class="chip" data-cat="Bento cake">Bento cake</button>
+      <button class="chip" data-cat="cakes">Cakes</button>
+      <button class="chip" data-cat="treats">Tarts &amp; Treats</button>
+    </div>
+
+    <div class="grid" id="productGrid"></div>
+    <p class="no-results" id="noResults" hidden>No bakes found. Try another search.</p>
+  </section>
+
+  <!-- ============ CTA ============ -->
+  <section class="cta">
+    <p class="eyebrow light">IT'S MORE THAN A CAKE</p>
+
+    <h2>HAVE SOMETHING<br />WORTH REMEMBERING.</h2>
+    
+  </section>
+
+  <!-- ============ FOOTER / QUERY ============ -->
+  <footer class="footer" id="contact">
+    <div class="footer-brand">
+      <a href="#top" class="logo light">CAKEWALK</a>
+      <p>Handcrafted cookies, brownies, macarons, shortbread &amp; cakes — made fresh and customised for you.</p>
+    </div>
+    <div class="footer-help">
+      <h3>Need help?</h3>
+      <p>Questions about an order, flavours or a custom design? Tap the <strong>Questions? Ask here</strong> button in the bottom-right corner and we'll reply soon.</p>
+    </div>
+  </footer>
+  <p class="copyright">© 2026 Cakewalk. All rights reserved.</p>
+
+  <!-- ============ FLOATING QUERY BUTTON (bottom-right corner) ============ -->
+  <button class="query-fab" id="queryFab" aria-expanded="false" aria-controls="queryForm">Questions? Ask here</button>
+  <form class="query-panel" id="queryForm">
+    <div class="qp-head">
+      <h3>How can we help?</h3>
+      <button type="button" id="queryClose" aria-label="Close">✕</button>
+    </div>
+    <p class="qp-sub">Send us your question and we'll get back to you shortly.</p>
+    <input type="text" id="qName" placeholder="Your name" required />
+    <input type="tel" id="qPhone" placeholder="Phone number" required />
+    <input type="email" id="qEmail" placeholder="Email address" required />
+    <input type="text" id="qAddress" placeholder="Delivery address / event location (optional)" />
+    <textarea id="qMsg" rows="4" placeholder="Tell us what you'd like to know…" required></textarea>
+    <button type="submit" class="btn-dark full" id="querySubmit">Send Message</button>
+    <p class="form-msg" id="queryMsg" role="status" aria-live="polite"></p>
+  </form>
+
+  
+  <div class="toast" id="toast"></div>
+
+  <script src="script.js"></script>
 </body>
 </html>
