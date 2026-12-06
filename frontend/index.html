@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Cakewalk – Fresh Baked Cookies, Brownies &amp; Cakes</title>
+  <title>Cakewalk</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Caveat:wght@500;600&family=Nunito:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
@@ -19,10 +20,19 @@
       <a href="#top" class="active">HOME</a>
       <a href="#bestsellers">BESTSELLERS</a>
       <a href="#shop">OUR BAKES</a>
+      <a href="#about">ABOUT</a>
       <a href="#contact" id="navContact">CONTACT</a>
     </nav>
 
     <div class="header-actions">
+      <button class="cart-btn" id="cartBtn" aria-label="Cart" aria-expanded="false" aria-controls="cartDrawer">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="9" cy="20" r="1.4"></circle>
+          <circle cx="18" cy="20" r="1.4"></circle>
+          <path d="M2.5 3.5h2.2l2.1 11.2a1.6 1.6 0 0 0 1.6 1.3h8.9a1.6 1.6 0 0 0 1.6-1.3L21 7H6"></path>
+        </svg>
+        <span class="cart-count" id="cartCount">0</span>
+      </button>
       <button class="menu-toggle" id="menuToggle" aria-label="Menu">☰</button>
     </div>
   </header>
@@ -34,7 +44,7 @@
       <h1>GRAB A SLICE. <br /> HAVE A MOMENT.</h1>
       <p class="hero-sub">More than just bakes — we create edible moments, crafted with love, for all your special days.</p>
       <a href="#shop" class="btn-dark">Order Now →</a>
-      <a href="#bestsellers" class="scroll-hint"><span>↓</span> SCROLL TO EXPLORE</a>
+      <a href="#bestsellers" class="scroll-hint">SCROLL TO EXPLORE</a>
     </div>
 
     <div class="hero-slider" id="heroSlider">
@@ -101,7 +111,7 @@
     <div class="section-title">
       <p class="eyebrow">CUSTOMISE IT YOUR WAY</p>
       <h2>Our Bakes</h2>
-      <p class="muted">Pick your size and flavour. Customisation is just ₹50 extra.</p>
+      <p class="muted">Pick your size and flavour.</p>
     </div>
 
     <div class="filters" id="filters">
@@ -116,6 +126,25 @@
 
     <div class="grid" id="productGrid"></div>
     <p class="no-results" id="noResults" hidden>No bakes found. Try another search.</p>
+  </section>
+
+  <!-- ============ ABOUT ============ -->
+  <section class="section about" id="about">
+    <div class="about-inner">
+      <div class="about-text">
+        <h2>About Cakewalk</h2>
+        <p>Welcome to Cakewalk, where the art of baking meets the pleasure of indulgence.</p>
+        <p>Based in Sector V, Kolkata, Cakewalk is a boutique bakery and pâtisserie dedicated to creating delightful experiences through thoughtfully crafted desserts. From delicate pastries and indulgent brownies to freshly baked cookies, exquisite macarons and beautifully finished celebration cakes, every creation is made to make life's little moments a little more special.</p>
+        <p>We believe exceptional desserts begin with quality ingredients, thoughtful preparation and an appreciation for the finer details. Whether you're celebrating a milestone, sharing a quiet afternoon treat or simply indulging a craving, there's always something special waiting at Cakewalk.</p>
+        <p>Crafted with care. Made to be remembered.</p>
+        <p class="about-address">EM-4/1, EM Block, Sector V, Bidhannagar, Kolkata, West Bengal – 700091</p>
+        <div class="about-highlights">
+          <span class="about-pill">Baked fresh</span>
+          <span class="about-pill">Small batches</span>
+          <span class="about-pill">Made with love</span>
+        </div>
+      </div>
+    </div>
   </section>
 
   <!-- ============ CTA ============ -->
@@ -158,6 +187,53 @@
 
   
   <div class="toast" id="toast"></div>
+
+  <div class="overlay" id="overlay"></div>
+  <div class="cart-drawer" id="cartDrawer">
+    <div class="drawer-head">
+      <h3>Your Order</h3>
+      <button id="cartClose">✕</button>
+    </div>
+    <div class="cart-items" id="cartItems">
+      <div class="empty-cart">Your cart is empty.</div>
+    </div>
+    <div class="cart-foot">
+      <div class="totals">
+        <div>Items <span id="cartItemCount">0</span></div>
+        <div class="grand">Total <span id="cartTotal">₹0</span></div>
+      </div>
+      <button class="btn-dark full" id="checkoutBtn" disabled>Place Order</button>
+    </div>
+  </div>
+
+  <!-- ============ ORDER MODAL ============ -->
+  <div class="modal" id="orderModal" hidden>
+    <div class="modal-box">
+      <button class="modal-close" id="orderClose" aria-label="Close">✕</button>
+      <h3>Place your order</h3>
+      <div class="order-summary" id="orderSummary"></div>
+      <form class="auth-form" id="orderForm">
+        <div class="ofield">
+          <input type="text" id="oName" placeholder="Your name" required />
+          <span class="field-err" id="oNameErr"></span>
+        </div>
+        <div class="ofield">
+          <input type="tel" id="oPhone" placeholder="Phone number (10 digits)" required />
+          <span class="field-err" id="oPhoneErr"></span>
+        </div>
+        <div class="ofield">
+          <input type="email" id="oEmail" placeholder="Email address" required />
+          <span class="field-err" id="oEmailErr"></span>
+        </div>
+        <div class="ofield">
+          <textarea id="oAddress" rows="3" placeholder="Delivery address" required></textarea>
+          <span class="field-err" id="oAddressErr"></span>
+        </div>
+        <p class="form-msg" id="orderMsg" role="status" aria-live="polite"></p>
+        <button type="submit" class="btn-dark full" id="orderSubmit">Confirm Order</button>
+      </form>
+    </div>
+  </div>
 
   <script src="script.js"></script>
 </body>

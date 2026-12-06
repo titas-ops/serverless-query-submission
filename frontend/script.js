@@ -3,7 +3,7 @@
    Edit PRODUCTS, FLAVOURS and prices below to suit your shop.
    ========================================================= */
 
-const CUSTOMISATION_FEE = 50; // ₹ per item
+const CUSTOMISATION_FEE = 0; // ₹ per item
 
 const FLAVOURS = [
   'Strawberry', 'Vanilla', 'Chocolate', 'Blueberry', 'Oreo Crème',
@@ -30,10 +30,10 @@ const FLAVOUR_BY_ID = {
   'cookies-assorted': ['Chocolate Chip', 'Oreo Crème', 'Red Velvet', 'Biscoff', 'Coconut Crunch'],
   'cookies-platter':  ['Chocolate Chip', 'Oreo Crème', 'Red Velvet', 'Biscoff', 'Coconut Crunch'],
   'cookies-jar':      [],
+  'cake':             [],
   'cake-choco':       [],
   'cake-stack':       [],
   'tarts':            ['Strawberry', 'Raspberry', 'Blueberry'],
-  'tarts-2':          ['Strawberry', 'Raspberry', 'Blueberry'],
   'donuts':  ['Chocolate Glaze', 'Strawberry', 'Vanilla Glaze', 'Oreo Crème', 'Biscoff'],
   'muffins': ['Chocolate Chip', 'Double Chocolate', 'Blueberry', 'Vanilla']
 };
@@ -61,6 +61,167 @@ const sizesFor = p => {
   const unitLabel = p => (p.type === 'box' ? 'box' : 'cake');
 
 
+/* ---------------- cart state ---------------- */
+let cart = []; // { id, name, price, qty, custom, size, flavour }
+
+/* ---------------- cart persistence (localStorage) ---------------- */
+const CART_KEY = 'cakeshop_cart_v1';
+const CART_MAX_AGE = 7 * 24 * 60 * 60 * 1000; // 7 days in ms
+
+function saveCart() {
+  try {
+    localStorage.setItem(CART_KEY, JSON.stringify({ items: cart, updatedAt: Date.now() }));
+  } catch (_) { /* storage unavailable (private mode / blocked) */ }
+}
+
+function clearSavedCart() {
+  try { localStorage.removeItem(CART_KEY); } catch (_) { /* ignore */ }
+}
+
+function loadCart() {
+  try {
+    const raw = localStorage.getItem(CART_KEY);
+    if (!raw) return [];
+    const data = JSON.parse(raw);
+    if (!data || !Array.isArray(data.items)) return [];
+    if (typeof data.updatedAt === 'number' && Date.now() - data.updatedAt > CART_MAX_AGE) return [];
+
+    return data.items.reduce((acc, it) => {
+      if (!it || typeof it.id !== 'string' || typeof it.qty !== 'number') return acc;
+      const p = PRODUCTS.find(x => x.id === it.id);
+      if (!p) return acc; // product no longer exists -> drop
+
+      let qty = Math.floor(it.qty);
+      if (!isFinite(qty) || qty < 1) qty = 1;
+      if (qty > 20) qty = 20;
+
+      // Re-resolve current name & price from the live product data.
+      const sizes = sizesFor(p);
+      let idx = sizes.findIndex(s => s.label === it.size);
+      if (idx < 0) idx = 0;
+
+      acc.push({
+        id: p.id,
+        name: p.name,
+        price: p.prices[idx],
+        qty,
+        custom: typeof it.custom === 'string' ? it.custom : '',
+        size: typeof it.size === 'string' ? it.size : (sizes[idx] ? sizes[idx].label : ''),
+        flavour: typeof it.flavour === 'string' ? it.flavour : ''
+      });
+      return acc;
+    }, []);
+  } catch (_) {
+    return []; // corrupted JSON or storage error -> empty cart
+  }
+}
+
+function cartTotal() {
+  return cart.reduce((sum, it) => sum + it.price * it.qty, 0);
+}
+
+function cartItemCount() {
+  return cart.reduce((sum, it) => sum + it.qty, 0);
+}
+
+function addToCart(id) {
+  const p = PRODUCTS.find(x => x.id === id);
+  if (!p) return;
+  const card = $(`.card[data-id="${id}"]`);
+  const sizeSel = card ? $('.sel-size', card) : null;
+  const flavourSel = card ? $('.sel-flavour', card) : null;
+  const custom = card ? $('.chk-custom', card) : null;
+  const customNote = card ? $('.custom-note', card) : null;
+  const sizeIdx = sizeSel ? +sizeSel.value : 0;
+  const price = p.prices[sizeIdx];
+  const sizeLabel = sizesFor(p)[sizeIdx] ? sizesFor(p)[sizeIdx].label : '';
+  const flavour = flavourSel ? flavourSel.value : '';
+  const note = custom && custom.checked ? (customNote ? customNote.value.trim() : '') : '';
+  const existing = cart.find(it => it.id === id && it.custom === note && it.size === sizeLabel && it.flavour === flavour);
+  if (existing) {
+    existing.qty += 1;
+  } else {
+    cart.push({ id, name: p.name, price, qty: 1, custom: note || '', size: sizeLabel, flavour });
+  }
+  updateCartUI();
+  showToast('Added to cart');
+}
+
+function updateCartUI(persist = true) {
+  if (persist) saveCart();
+  const itemsEl = $('#cartItems');
+  const countEl = $('#cartCount');
+  const itemCountEl = $('#cartItemCount');
+  const totalEl = $('#cartTotal');
+  const checkoutBtn = $('#checkoutBtn');
+  const emptyEl = itemsEl.querySelector('.empty-cart');
+
+  countEl.textContent = cartItemCount();
+  itemCountEl.textContent = cartItemCount();
+  totalEl.textContent = rupee(cartTotal());
+  checkoutBtn.disabled = cart.length === 0;
+
+  if (cart.length === 0) {
+    if (emptyEl) emptyEl.style.display = 'block';
+    itemsEl.querySelectorAll('.cart-line').forEach(n => n.remove());
+    return;
+  }
+  if (emptyEl) emptyEl.style.display = 'none';
+
+  itemsEl.querySelectorAll('.cart-line').forEach(n => n.remove());
+  cart.forEach((it, i) => {
+    const line = document.createElement('div');
+    line.className = 'cart-line';
+    line.innerHTML = `
+      <div class="info">
+        <strong>${it.name}</strong>
+        ${it.custom ? `<div style="font-size:.7rem;color:var(--gold);margin-top:2px;">${it.custom}</div>` : ''}
+        <div class="qty">
+          <button class="qty-dec" data-i="${i}">−</button>
+          <span>${it.qty}</span>
+          <button class="qty-inc" data-i="${i}">+</button>
+        </div>
+      </div>
+      <div class="line-price">
+        <div>₹${(it.price * it.qty).toLocaleString('en-IN')}</div>
+        <button class="remove" data-i="${i}">✕</button>
+      </div>
+    `;
+    itemsEl.appendChild(line);
+  });
+
+  itemsEl.querySelectorAll('.qty-inc').forEach(b =>
+    b.addEventListener('click', () => {
+      const i = +b.dataset.i;
+      cart[i].qty += 1;
+      updateCartUI();
+    })
+  );
+  itemsEl.querySelectorAll('.qty-dec').forEach(b =>
+    b.addEventListener('click', () => {
+      const i = +b.dataset.i;
+      cart[i].qty -= 1;
+      if (cart[i].qty <= 0) cart.splice(i, 1);
+      updateCartUI();
+    })
+  );
+  itemsEl.querySelectorAll('.remove').forEach(b =>
+    b.addEventListener('click', () => {
+      const i = +b.dataset.i;
+      cart.splice(i, 1);
+      updateCartUI();
+    })
+  );
+}
+
+function showToast(text) {
+  const toast = $('#toast');
+  toast.textContent = text;
+  toast.classList.add('show');
+  setTimeout(() => toast.classList.remove('show'), 2000);
+}
+
+
 // prices: array matching the size list (box: 4 / 6 / 10, cake: 0.5 lb / 1 lb)
 const PRODUCTS = [
   { id: 'cookies-classic', name: 'Signature Cookies',   cat: 'cookies',    type: 'box',  prices: [399, 549, 849], img: 'assets/box_cokie.jpg',  desc: 'Soft-centred, chunky chocolate cookies baked fresh.', best: true },
@@ -69,16 +230,14 @@ const PRODUCTS = [
   { id: 'cookies-jar',     name: 'Almond Choco Cookies', cat: 'cookies',   type: 'box',  prices: [419, 589, 899], img: 'assets/almond.jpg',        desc: 'Crunchy almonds, dark chocolate chip .' },
   { id: 'cookies-platter', name: 'Cookie Platter',      cat: 'cookies',    type: 'box',  prices: [459, 639, 999], img: 'assets/box_cook.jpeg',  desc: 'A mixed assortment for sharing.' },
   { id: 'brownies',        name: 'Fudgy Choco Brownies', cat: 'brownies',  type: 'box',  prices: [349, 479, 729], img: 'assets/brownie.jpeg',           desc: 'Dense, glossy ganache-topped brownies.', best: true },
-  { id: 'macarons',        name: 'Salted Caramel Macarons', cat: 'macarons', type: 'box', prices: [449, 649, 999], img: 'assets/salted.jpg',           desc: 'Delicate shells with silky caramel & chocolate fillings.', best: true },
+  { id: 'macarons',        name: 'Macarons', cat: 'macarons', type: 'box', prices: [449, 649, 999], img: 'assets/salted.jpg',           desc: 'Delicate shells with silky caramel & chocolate fillings.', best: true, imageCaption: 'Pictured: Salted Caramel' },
   { id: 'cake',            name: 'Pistachio cake',          cat: 'cakes',     type: 'box', prices: [329, 459, 699], img: 'assets/pista.jpg',         desc: 'Buttery shortbread dipped in dark chocolate & pistachio.' },
   { id: 'cake-choco',      name: 'Chocolate Strawberry Cake', cat: 'cakes',    type: 'cake', prices: [499, 899],      img: 'assets/cakes.jpeg',         desc: 'Moist cocoa sponge, ganache & fresh strawberries.',  },
   { id: 'cake-stack',      name: 'Strawberry Cream Cake',       cat: 'cakes',    type: 'cake', prices: [459, 849],      img: 'assets/creamcake.jpg',   desc: 'Fluffy layers, whipped cream & fresh berries.' },
-  { id: 'tarts',           name: 'Chocolate strawberry Tarts',  cat: 'treats',   type: 'box',  prices: [379, 529, 819], img: 'assets/strawberry.jpg',             desc: 'Crisp tart shell, ganache, fresh berries.' },
-  { id: 'tarts-2',         name: 'Ganache Raspberry Tarts',      cat: 'treats',   type: 'box',  prices: [389, 539, 829], img: 'assets/strawbeery_chco tart.jpg',             desc: 'Golden shell, dark ganache, powdered sugar.' },
+  { id: 'tarts',           name: 'Chocolate Tart',               cat: 'treats',   type: 'box',  prices: [379, 529, 819], img: 'assets/strawberry_chco tart.jpg',             desc: 'Crisp tart shell, ganache, fresh berries.', imageCaption: 'Pictured: Strawberry Chocolate Tart' },
   { id: 'donuts',          name: 'Luxe Dough Donuts',              cat: 'treats',   type: 'box',  prices: [399, 569, 879], img: 'assets/doughnut.jpg',             desc: 'Flavourful doughnuts with strawberries & drizzles.' },
-  { id: 'muffins',         name: 'Choco Chip Muffins',             cat: 'treats',    type: 'box',  prices: [299, 419, 649], img: 'assets/muffin.jpeg',            desc: 'Bakery-style muffins loaded with chocolate chips.',best: true },
-  { id: 'Bento-Biscoff',   name: 'Biscoff Bento Cake',             cat: 'Bento cake', type:'bento',prices: [299],          img: 'assets/biscoff33.jpg',        desc: 'cakes for small gathering or just for you.'},
-  { id: 'Bento-Choco',     name: 'Dark Choco Bento Cake',          cat: 'Bento cake',  type:'bento', prices: [299],        img: 'assets/bento.jpg',        desc: 'cakes for small gathering or just for you.',best: true } 
+  { id: 'muffins',         name: 'Muffins',                        cat: 'treats',    type: 'box',  prices: [299, 419, 649], img: 'assets/muffin.jpeg',            desc: 'Bakery-style muffins loaded with chocolate chips.',best: true, imageCaption: 'Pictured: Choco Chip Muffin' },
+  { id: 'bento',         name: 'Bento Cake',                    cat: 'Bento cake', type:'bento',prices: [299],          img: 'assets/biscoff33.jpg',        desc: 'cakes for small gathering or just for you.',best: true, imageCaption: 'Pictured: Biscoff Cheesecake' } 
 ];
 
 const COUPONS = {
@@ -106,6 +265,7 @@ function cardHTML(p) {
            onerror="this.style.display='none'" />
     </div>
     <div class="card-body">
+      ${p.imageCaption ? `<p class="card-caption">${p.imageCaption}</p>` : ''}
       <h3>${p.name}</h3>
       <p class="desc">${p.desc}</p>
 
@@ -124,12 +284,13 @@ function cardHTML(p) {
 
       <label class="custom-row">
         <input type="checkbox" class="chk-custom" />
-        Customise it (+${rupee(CUSTOMISATION_FEE)})
+        Customise it
       </label>
       <input type="text" class="custom-note" placeholder="Name on cake / message / special request" />
 
       <div class="card-foot">
         <div class="price"><span class="price-val"></span><small> /${unitLabel(p)}</small></div>
+        <button class="add-btn" data-id="${p.id}">Add to Cart</button>
       </div>
     </div>
   </article>`;
@@ -150,6 +311,7 @@ function bindCards(root) {
       $('.custom-note', card).classList.toggle('show', e.target.checked);
       updateCardPrice(card);
     });
+    $('.add-btn', card).addEventListener('click', () => addToCart(card.dataset.id));
   });
 }
 
@@ -303,11 +465,159 @@ $('#queryForm').addEventListener('submit', async e => {
   }
 });
 
+/* ---------------- cart drawer ---------------- */
+const cartBtn = $('#cartBtn');
+const cartDrawer = $('#cartDrawer');
+const overlay = $('#overlay');
+const cartClose = $('#cartClose');
+const checkoutBtn = $('#checkoutBtn');
+
+function openCart() {
+  cartDrawer.classList.add('open');
+  overlay.classList.add('show');
+  cartBtn.setAttribute('aria-expanded', 'true');
+}
+function closeCart() {
+  cartDrawer.classList.remove('open');
+  overlay.classList.remove('show');
+  cartBtn.setAttribute('aria-expanded', 'false');
+}
+
+cartBtn.addEventListener('click', openCart);
+cartClose.addEventListener('click', closeCart);
+overlay.addEventListener('click', closeCart);
+
+// Place order -> open modal order form (stored in Orders table + SES email to owner)
+function renderOrderSummary() {
+  const el = $('#orderSummary');
+  el.innerHTML = cart.map(it => `
+    <div class="order-line">
+      <div>
+        <strong>${it.name}</strong>
+        ${it.size ? `<div class="order-meta">${it.size}</div>` : ''}
+        ${it.flavour ? `<div class="order-meta">${it.flavour}</div>` : ''}
+        ${it.custom ? `<div class="order-meta">${it.custom}</div>` : ''}
+      </div>
+      <div class="order-line-price">
+        <div>Qty: ${it.qty}</div>
+        <div>${rupee(it.price * it.qty)}</div>
+      </div>
+    </div>`).join('') +
+    `<div class="order-total"><span>Total</span><strong>${rupee(cartTotal())}</strong></div>`;
+}
+
+function openOrderModal() {
+  if (cart.length === 0) return;
+  renderOrderSummary();
+  clearOrderErrors();
+  $('#orderModal').hidden = false;
+  $('#oName').focus();
+}
+
+function closeOrderModal() {
+  $('#orderModal').hidden = true;
+}
+
+function clearOrderErrors() {
+  ['oName', 'oPhone', 'oEmail', 'oAddress'].forEach(id => {
+    const err = $('#' + id + 'Err');
+    if (err) err.textContent = '';
+  });
+  const msg = $('#orderMsg');
+  msg.textContent = '';
+  msg.style.color = '';
+}
+
+function setFieldError(id, text) {
+  const err = $('#' + id + 'Err');
+  if (err) err.textContent = text;
+}
+
+checkoutBtn.addEventListener('click', openOrderModal);
+$('#orderClose').addEventListener('click', closeOrderModal);
+$('#orderModal').addEventListener('click', e => {
+  if (e.target.id === 'orderModal') closeOrderModal();
+});
+
+$('#orderForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  clearOrderErrors();
+  const msg = $('#orderMsg');
+  const btn = $('#orderSubmit');
+
+  const name = $('#oName').value.trim();
+  const phone = $('#oPhone').value.trim();
+  const email = $('#oEmail').value.trim();
+  const address = $('#oAddress').value.trim();
+
+  let ok = true;
+  if (!name) { setFieldError('oName', 'Please enter your name.'); ok = false; }
+  if (!phone) { setFieldError('oPhone', 'Please enter your phone number.'); ok = false; }
+  else if (!/^\d{10}$/.test(phone)) { setFieldError('oPhone', 'Enter a valid 10-digit phone number.'); ok = false; }
+  if (!email) { setFieldError('oEmail', 'Please enter your email.'); ok = false; }
+  else if (!/[^@\s]+@[^@\s]+\.[^@\s]+/.test(email)) { setFieldError('oEmail', 'Enter a valid email address.'); ok = false; }
+  if (!address) { setFieldError('oAddress', 'Please enter a delivery address.'); ok = false; }
+  if (!ok) return;
+
+  const payload = {
+    name,
+    email,
+    mobileno: phone,
+    address,
+    items: cart.map(it => ({ id: it.id, name: it.name, qty: it.qty, price: it.price, size: it.size, flavour: it.flavour, custom: it.custom })),
+    total: cartTotal()
+  };
+
+  btn.disabled = true;
+  btn.textContent = 'Placing order…';
+  msg.textContent = '';
+
+  try {
+    const res = await fetch(API_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    });
+    let data = {};
+    try { data = await res.json(); } catch (_) { }
+
+    if (res.ok) {
+      cart = [];
+      updateCartUI();
+      clearSavedCart();
+      closeOrderModal();
+      closeCart();
+      $('#orderForm').reset();
+      showToast('Thanks for ordering! We’ll get back to you shortly.');
+    } else {
+      msg.style.color = 'var(--rose)';
+      msg.textContent = 'Error: ' + (data.error || 'Unable to place order.');
+    }
+  } catch (err) {
+    console.error('Order error:', err);
+    msg.style.color = 'var(--rose)';
+    msg.textContent = 'Network error. Please try again.';
+  } finally {
+    btn.disabled = false;
+    btn.textContent = 'Confirm Order';
+  }
+});
+
 /* ---------------- mobile nav ---------------- */
 $('#menuToggle').addEventListener('click', () => $('#mainNav').classList.toggle('open'));
 $$('#mainNav a').forEach(a => a.addEventListener('click', () => $('#mainNav').classList.remove('open')));
 
+/* ---------------- cross-tab sync (optional) ---------------- */
+window.addEventListener('storage', e => {
+  if (e.key === CART_KEY) {
+    cart = loadCart();
+    updateCartUI(false); // render restored cart without writing back (avoids loops)
+  }
+});
+
 /* ---------------- init ---------------- */
+cart = loadCart(); // restore saved cart before first render
+updateCartUI();    // render drawer + badge from restored cart
 renderBestsellers();
 renderProducts();
 
