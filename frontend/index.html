@@ -2,81 +2,239 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="CureWell Hospitals — experienced specialists, modern care and genuine compassion." />
-  <title>CureWell Hospitals | Care That Comes From the Heart</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Cakewalk</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Caveat:wght@500;600&family=Nunito:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <header class="site-header">
-    <a class="brand" href="index.html#home" aria-label="CureWell Hospitals home"><img src="assets/logo.png" alt="CureWell Hospitals" /></a>
-    <button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false"><span></span><span></span><span></span></button>
-    <nav class="main-nav" aria-label="Main navigation">
-      <a class="nav-link active" href="index.html#home">Home</a>
-      <a class="nav-link" href="index.html#about">About Us</a>
-      <a class="nav-link" href="appointment.html">Book An Appointment</a>
+
+  <!-- ============ HEADER ============ -->
+  <header class="site-header" id="top">
+    <a href="#top" class="logo">CAKEWALK</a>
+
+    <nav class="main-nav" id="mainNav">
+      <a href="#top" class="active">HOME</a>
+      <a href="#bestsellers">BESTSELLERS</a>
+      <a href="#shop">OUR BAKES</a>
+      <a href="#about">ABOUT</a>
+      <a href="#contact" id="navContact">CONTACT</a>
     </nav>
+
+    <div class="header-actions">
+      <button class="cart-btn" id="cartBtn" aria-label="Cart" aria-expanded="false" aria-controls="cartDrawer">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="9" cy="20" r="1.4"></circle>
+          <circle cx="18" cy="20" r="1.4"></circle>
+          <path d="M2.5 3.5h2.2l2.1 11.2a1.6 1.6 0 0 0 1.6 1.3h8.9a1.6 1.6 0 0 0 1.6-1.3L21 7H6"></path>
+        </svg>
+        <span class="cart-count" id="cartCount">0</span>
+      </button>
+      <button class="menu-toggle" id="menuToggle" aria-label="Menu">☰</button>
+    </div>
   </header>
 
-  <main>
-    <section class="hero" id="home">
-      <div class="hero-shade"></div>
-      <div class="hero-content">
-        <h1>Committed to Your Cure,<br class="desktop-break"> Dedicated to Your Wellbeing</h1>
-        <p>Our hospital brings experienced specialists, modern care and genuine<br class="desktop-break"> compassion together under one roof.</p>
-        <div class="hero-actions">
-          <a class="btn btn-primary" href="#services">Our Services</a>
-          <a class="btn btn-outline" href="appointment.html">Book An Appointment</a>
-        </div>
-      </div>
-    </section>
-
-    <section class="about section-wrap" id="about">
-      <p class="eyebrow">About Us</p>
-      <div class="about-grid">
-        <div class="about-copy">
-          <h2>Welcome to CureWell<br class="desktop-break"> Multispeciality Hospital</h2>
-          <p class="intro">We combine experienced specialists, modern equipment and genuine compassion so every patient feels cared for.</p>
-          <div class="feature"><span class="feature-icon">♥</span><p>Complete health checkups at affordable prices, so that no disease is left unnoticed.</p></div>
-          <div class="feature"><span class="feature-icon">✚</span><p>In-house pharmacy and diagnostic centre for fast, convenient results under one roof.</p></div>
-        </div>
-        <div class="about-photo"><img src="assets/about.jpg" alt="A doctor warmly supporting two senior patients" /></div>
-      </div>
-      <div class="stats" aria-label="Hospital at a glance">
-        <div class="stat"><strong>25+</strong><span>Years of care</span></div>
-        <div class="stat"><strong>80+</strong><span>Specialists</span></div>
-        <div class="stat"><strong>50k</strong><span>Happy patients</span></div>
-        <div class="stat"><strong>24/7</strong><span>Emergency</span></div>
-      </div>
-    </section>
-
-    <section class="services" id="services">
-      <div class="section-wrap">
-        <p class="eyebrow">What We Offer</p>
-        <h2 class="section-title">Our Services</h2>
-        <div class="service-grid">
-          <article class="service-card"><span class="service-icon">♥</span><h3>Cardiology</h3><p>Advanced heart care and diagnostics.</p></article>
-          <article class="service-card"><span class="service-icon stethoscope">♧</span><h3>General Checkup</h3><p>Routine health screening for all ages.</p></article>
-          <article class="service-card"><span class="service-icon">💧</span><h3>Blood Bank</h3><p>Safe, tested blood available round the clock.</p></article>
-          <article class="service-card"><span class="service-icon">✚</span><h3>Emergency</h3><p>Rapid response team available 24/7.</p></article>
-        </div>
-      </div>
-    </section>
-
-
-  </main>
-
-  <footer class="footer">
-    <div class="footer-grid section-wrap">
-      <div class="footer-brand"><img src="assets/logo.png" alt="CureWell Hospitals" /><p>Committed to the best patient care at an affordable cost.</p></div>
-      <div><h3>Contact</h3><p>12 Health Avenue, Kolkata<br>+91 98765 43210<br><a href="mailto:care@curewell.example">care@curewell.example</a></p></div>
-      <div><h3>Hours</h3><p>Open 24/7 for emergencies</p></div>
+  <!-- ============ HERO ============ -->
+  <section class="hero">
+    <div class="hero-text">
+      <p class="eyebrow">D O N ' T &nbsp; S T O P</p>
+      <h1>GRAB A SLICE. <br /> HAVE A MOMENT.</h1>
+      <p class="hero-sub">More than just bakes — we create edible moments, crafted with love, for all your special days.</p>
+      <a href="#shop" class="btn-dark">Order Now →</a>
+      <a href="#bestsellers" class="scroll-hint">SCROLL TO EXPLORE</a>
     </div>
-    <div class="copyright section-wrap">© <span id="year">2026</span> CureWell Hospital. All rights reserved.</div>
+
+    <div class="hero-slider" id="heroSlider">
+      <div class="slide active"><img src="assets/cakes.jpeg" alt="Chocolate cake with strawberries" /></div>
+      <div class="slide"><img src="assets/strawberry_chco tart.jpg" alt="Strawberry choco tart" /></div>      <div class="slide"><img src="assets/cookies.jpeg" alt="Cookies" /></div>
+      <div class="slide"><img src="assets/biscoff.jpg" alt="Stuffed cookies" /></div>
+      <span class="script-note">Pure indulgence<br />in every bite</span>
+      <div class="dots" id="heroDots"></div>
+    </div>
+  </section>
+
+  <!-- ============ FEATURE STRIP ============ -->
+  <section class="strip">
+    <div class="strip-item"><h3>Freshly Baked</h3><p>Out of the oven, every morning</p></div>
+    <div class="strip-item"> <h3> Quality &amp; Clean Ingredients</h3> <p>Real butter, real chocolate</p></div>
+    <div class="strip-item"><h3>Scrumptious</h3><p>Flavours you'll keep thinking about</p></div>
+  </section>
+
+  <!-- ============ MOOD ============ -->
+  <section class="mood">
+    <div class="mood-head">
+      <p class="eyebrow light">CHOOSE YOUR</p>
+      <h2>MOOD</h2>
+      <p>Because every feeling deserves a bake.</p>
+    </div>
+    <div class="mood-cards">
+      <button class="mood-card" data-filter="brownies"><img src="assets/black_for.jpg" alt="" /><span>I NEED CHOCOLATE</span></button>
+      <button class="mood-card" data-filter="macarons"><img src="assets/salted.jpg" alt="" /><span>I'M IN LOVE</span></button>
+      <button class="mood-card" data-filter="cakes"><img src="assets/cakes.jpg" alt="" /><span>I'M CELEBRATING</span></button>
+      <button class="mood-card" data-filter="Bento cake"><img src="assets/bento33.jpg" alt="" /><span>I WANT SOMETHING SMALL & CUTE</span></button>
+    </div>
+  </section>
+
+  <!-- ============ BESTSELLERS ============ -->
+  <section class="section" id="bestsellers">
+    <div class="section-title">
+      <p class="eyebrow">FAN FAVOURITES</p>
+      <h2>Our Bestsellers</h2>
+    </div>
+    <div class="grid" id="bestsellerGrid"></div>
+  </section>
+
+  <!-- ============ DELIGHT ============ -->
+  <section class="sale" id="sale">
+    <div class="sale-inner">
+      <p class="eyebrow light">
+      
+      <div class="sale-cards">
+        <div class="sale-card">
+          <strong>BAKED WITH LOVE AND TONS OF CHOCOLATE </strong>
+        
+          
+        </div>
+        <div class="sale-card hot">
+          <strong>DECADENT DELIGHT</strong>
+          
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SHOP ============ -->
+  <section class="section" id="shop">
+    <div class="section-title">
+      <p class="eyebrow">CUSTOMISE IT YOUR WAY</p>
+      <h2>Our Bakes</h2>
+      <p class="muted">Pick your size and flavour.</p>
+    </div>
+
+    <div class="filters" id="filters">
+      <button class="chip active" data-cat="all">All</button>
+      <button class="chip" data-cat="cookies">Cookies</button>
+      <button class="chip" data-cat="brownies">Brownies</button>
+      <button class="chip" data-cat="macarons">Macarons</button>
+      <button class="chip" data-cat="Bento cake">Bento cake</button>
+      <button class="chip" data-cat="cakes">Cakes</button>
+      <button class="chip" data-cat="treats">Tarts &amp; Treats</button>
+    </div>
+
+    <div class="grid" id="productGrid"></div>
+    <p class="no-results" id="noResults" hidden>No bakes found. Try another search.</p>
+  </section>
+
+  <!-- ============ ABOUT ============ -->
+  <section class="section about" id="about">
+    <div class="about-inner">
+      <div class="about-text">
+        <h2>About Cakewalk</h2>
+        <p>Welcome to Cakewalk, where the art of baking meets the pleasure of indulgence.</p>
+        <p>Based in Sector V, Kolkata, Cakewalk is a boutique bakery and pâtisserie dedicated to creating delightful experiences through thoughtfully crafted desserts. From delicate pastries and indulgent brownies to freshly baked cookies, exquisite macarons and beautifully finished celebration cakes, every creation is made to make life's little moments a little more special.</p>
+        <p>We believe exceptional desserts begin with quality ingredients, thoughtful preparation and an appreciation for the finer details. Whether you're celebrating a milestone, sharing a quiet afternoon treat or simply indulging a craving, there's always something special waiting at Cakewalk.</p>
+        <p>Crafted with care. Made to be remembered.</p>
+        <p class="about-address">EM-4/1, EM Block, Sector V, Bidhannagar, Kolkata, West Bengal – 700091</p>
+        <div class="about-highlights">
+          <span class="about-pill">Baked fresh</span>
+          <span class="about-pill">Small batches</span>
+          <span class="about-pill">Made with love</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CTA ============ -->
+  <section class="cta">
+    <p class="eyebrow light">IT'S MORE THAN A CAKE</p>
+
+    <h2>HAVE SOMETHING<br />WORTH REMEMBERING.</h2>
+    
+  </section>
+
+  <!-- ============ FOOTER / QUERY ============ -->
+  <footer class="footer" id="contact">
+    <div class="footer-brand">
+      <a href="#top" class="logo light">CAKEWALK</a>
+      <p>Handcrafted cookies, brownies, macarons, shortbread &amp; cakes — made fresh and customised for you.</p>
+    </div>
+    <div class="footer-help">
+      <h3>Need help?</h3>
+      <p>Questions about an order, flavours or a custom design? Tap the <strong>Questions? Ask here</strong> button in the bottom-right corner and we'll reply soon.</p>
+    </div>
   </footer>
+  <p class="copyright">© 2026 Cakewalk. All rights reserved.</p>
+
+  <!-- ============ FLOATING QUERY BUTTON (bottom-right corner) ============ -->
+  <button class="query-fab" id="queryFab" aria-expanded="false" aria-controls="queryForm">Questions? Ask here</button>
+  <form class="query-panel" id="queryForm">
+    <div class="qp-head">
+      <h3>How can we help?</h3>
+      <button type="button" id="queryClose" aria-label="Close">✕</button>
+    </div>
+    <p class="qp-sub">Send us your question and we'll get back to you shortly.</p>
+    <input type="text" id="qName" placeholder="Your name" required />
+    <input type="tel" id="qPhone" placeholder="Phone number" required />
+    <input type="email" id="qEmail" placeholder="Email address" required />
+    <input type="text" id="qAddress" placeholder="Delivery address / event location (optional)" />
+    <textarea id="qMsg" rows="4" placeholder="Tell us what you'd like to know…" required></textarea>
+    <button type="submit" class="btn-dark full" id="querySubmit">Send Message</button>
+    <p class="form-msg" id="queryMsg" role="status" aria-live="polite"></p>
+  </form>
+
+  
+  <div class="toast" id="toast"></div>
+
+  <div class="overlay" id="overlay"></div>
+  <div class="cart-drawer" id="cartDrawer">
+    <div class="drawer-head">
+      <h3>Your Order</h3>
+      <button id="cartClose">✕</button>
+    </div>
+    <div class="cart-items" id="cartItems">
+      <div class="empty-cart">Your cart is empty.</div>
+    </div>
+    <div class="cart-foot">
+      <div class="totals">
+        <div>Items <span id="cartItemCount">0</span></div>
+        <div class="grand">Total <span id="cartTotal">₹0</span></div>
+      </div>
+      <button class="btn-dark full" id="checkoutBtn" disabled>Place Order</button>
+    </div>
+  </div>
+
+  <!-- ============ ORDER MODAL ============ -->
+  <div class="modal" id="orderModal" hidden>
+    <div class="modal-box">
+      <button class="modal-close" id="orderClose" aria-label="Close">✕</button>
+      <h3>Place your order</h3>
+      <div class="order-summary" id="orderSummary"></div>
+      <form class="auth-form" id="orderForm">
+        <div class="ofield">
+          <input type="text" id="oName" placeholder="Your name" required />
+          <span class="field-err" id="oNameErr"></span>
+        </div>
+        <div class="ofield">
+          <input type="tel" id="oPhone" placeholder="Phone number (10 digits)" required />
+          <span class="field-err" id="oPhoneErr"></span>
+        </div>
+        <div class="ofield">
+          <input type="email" id="oEmail" placeholder="Email address" required />
+          <span class="field-err" id="oEmailErr"></span>
+        </div>
+        <div class="ofield">
+          <textarea id="oAddress" rows="3" placeholder="Delivery address" required></textarea>
+          <span class="field-err" id="oAddressErr"></span>
+        </div>
+        <p class="form-msg" id="orderMsg" role="status" aria-live="polite"></p>
+        <button type="submit" class="btn-dark full" id="orderSubmit">Confirm Order</button>
+      </form>
+    </div>
+  </div>
+
   <script src="script.js"></script>
 </body>
 </html>
